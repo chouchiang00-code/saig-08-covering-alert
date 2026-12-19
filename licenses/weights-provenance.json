@@ -1,0 +1,134 @@
+[
+  {
+    "model": "YOLOX-S",
+    "repository": "https://huggingface.co/opencv/object_detection_yolox/tree/78c368f74ce73ee28fc7a1be418a598c71b58b52",
+    "license": "apache-2.0",
+    "attribution": "https://huggingface.co/opencv/object_detection_yolox/blob/78c368f74ce73ee28fc7a1be418a598c71b58b52/LICENSE",
+    "files": [
+      {
+        "remote": {
+          "rfilename": "object_detection_yolox_2022nov.onnx",
+          "blobId": "0a22cdd50d3c197d11509acea3ee192d18ea9ffe",
+          "size": 35858002,
+          "lfs": {
+            "sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+            "size": 35858002,
+            "pointerSize": 133
+          }
+        },
+        "local": "yolox_s.onnx",
+        "purpose": "交付版离线推理",
+        "actual_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063"
+      }
+    ]
+  },
+  {
+    "model": "RTMPose-m",
+    "repository": "https://huggingface.co/Tau-J/RTMPose/tree/cd4d7095f5cfc9cfc4f46289bee91ea4a1e1d9fd",
+    "license": "apache-2.0",
+    "attribution": "https://huggingface.co/Tau-J/RTMPose/tree/cd4d7095f5cfc9cfc4f46289bee91ea4a1e1d9fd",
+    "files": [
+      {
+        "remote": {
+          "rfilename": "rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip",
+          "blobId": "090b6355dd2748fd88242bc659c4663a3480e3aa",
+          "size": 50799818,
+          "lfs": {
+            "sha256": "f7fbb6c5c11a1bb70f3d445e4ddec5d144ea89ad5649c081ef976f9b24a0b741",
+            "size": 50799818,
+            "pointerSize": 133
+          }
+        },
+        "local": "rtmpose-m.onnx",
+        "purpose": "交付版离线推理",
+        "actual_sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c"
+      }
+    ]
+  },
+  {
+    "model": "SigLIP 2",
+    "repository": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/tree/dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+    "license": "apache-2.0",
+    "attribution": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/tree/dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+    "files": [
+      {
+        "remote": {
+          "rfilename": "onnx/vision_model_quantized.onnx",
+          "blobId": "f1207413efac90bee5260ceaafa54bc4bfb29d70",
+          "size": 94553333,
+          "lfs": {
+            "sha256": "5f2b401c1a4fc095702a5d45348e17ad46c4f87064085365b43c6e8eaa5c0070",
+            "size": 94553333,
+            "pointerSize": 133
+          }
+        },
+        "local": "siglip2.onnx",
+        "purpose": "交付版离线推理",
+        "actual_sha256": "5f2b401c1a4fc095702a5d45348e17ad46c4f87064085365b43c6e8eaa5c0070"
+      },
+      {
+        "remote": {
+          "rfilename": "onnx/text_model_quantized.onnx",
+          "blobId": "8543a34e591c876efebbc513cac99e8ca0468ebd",
+          "size": 283438275,
+          "lfs": {
+            "sha256": "3a0603d3a00c05a80a6ded4743c16aaac7b1e62cdcc7e362e7ce418659b96400",
+            "size": 283438275,
+            "pointerSize": 134
+          }
+        },
+        "local": null,
+        "purpose": "仅在开发时生成文本提示向量",
+        "actual_sha256": "3a0603d3a00c05a80a6ded4743c16aaac7b1e62cdcc7e362e7ce418659b96400"
+      },
+      {
+        "remote": {
+          "rfilename": "tokenizer.model",
+          "blobId": "796efe9ab515c15e146ce7588e6d7b9b8134dbf8",
+          "size": 4241003,
+          "lfs": {
+            "sha256": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+            "size": 4241003,
+            "pointerSize": 132
+          }
+        },
+        "local": null,
+        "purpose": "仅在开发时生成文本提示向量",
+        "actual_sha256": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2"
+      }
+    ]
+  },
+  {
+    "model": "Grounding DINO Tiny",
+    "repository": "https://huggingface.co/mtbui2010/grounding-dino-tiny-fixedmask-ONNX/tree/982ee3f092cf35b0ed4c1251e1e0f4121909edf4",
+    "license": "apache-2.0",
+    "attribution": "https://huggingface.co/mtbui2010/grounding-dino-tiny-fixedmask-ONNX/tree/982ee3f092cf35b0ed4c1251e1e0f4121909edf4",
+    "files": [
+      {
+        "remote": {
+          "rfilename": "model-fixedmask.onnx",
+          "blobId": "1734646d7abb4f531cd07cb21991b7a02f969224",
+          "size": 694767730,
+          "lfs": {
+            "sha256": "ae9a0026953c6d5ce5a97b421af84c065d7f07173971cb105edb0071868fc180",
+            "size": 694767730,
+            "pointerSize": 134
+          }
+        },
+        "local": "model-fixedmask.onnx",
+        "purpose": "交付版离线推理",
+        "actual_sha256": "ae9a0026953c6d5ce5a97b421af84c065d7f07173971cb105edb0071868fc180"
+      },
+      {
+        "remote": {
+          "rfilename": "vocab.txt",
+          "blobId": "fb140275c155a9c7c5a3b3e0e77a9e839594a938",
+          "size": 231508
+        },
+        "local": "vocab.txt",
+        "purpose": "交付版离线推理",
+        "actual_sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    ]
+  }
+]

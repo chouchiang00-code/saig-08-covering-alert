@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遮面与包裹提示 · T01 / 08</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/desk.css">
+<script src="/assets/desk.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><img src="/assets/mark.svg" alt=""><div><span>公共安全视觉 AI <i> / </i> T01 · 08</span><h1>遮面与包裹提示</h1></div></div>
+  <nav aria-label="工作区">
+    <button data-tab="bench" class="selected"><i data-icon="scan"></i>分析工作台</button>
+    <button data-tab="history"><i data-icon="history"></i>历史与复核 <b id="nav-count" hidden></b></button>
+  </nav>
+  <div class="top-status">
+    <button class="bare" id="models"><span class="dot" id="status-dot"></span><span id="model-state">正在连接本机</span><i data-icon="chev"></i></button>
+    <div class="clock"><time id="clock">--:--:--</time><small id="date">北京时间</small></div>
+  </div>
+</header>
+<main>
+  <div id="notice" class="notice" hidden role="alert"><span id="notice-msg"></span><button id="dismiss" class="bare" aria-label="关闭提示"><i data-icon="x"></i></button></div>
+  <div id="sim-banner" hidden>模拟时钟仅用于验证时段逻辑，不代表实际采集时间</div>
+  <section class="shift panel" aria-label="手动限时设置">
+    <div class="switch-group">
+      <button role="switch" aria-checked="false" id="power" class="switch" aria-label="手动开启提示"><span></span></button>
+      <div><strong id="gate-state">默认关闭</strong><small id="gate-caption">只分析图片，不生成提示</small></div>
+    </div>
+    <div class="shift-time">
+      <span class="subtle">生效时段</span>
+      <label><span class="sr">开始时刻</span><input id="start" type="time" step="1" required value="09:00:00"></label>
+      <span class="subtle">至</span>
+      <label><span class="sr">结束时刻</span><input id="end" type="time" required step="1" value="18:00:00"></label>
+      <button id="quick" class="action compact">从现在起 30 分钟</button>
+      <button id="apply" class="action compact accent" hidden>应用新时段</button>
+    </div>
+    <div class="dwell">
+      <label for="threshold">停留阈值</label>
+      <div class="stepper">
+        <button class="bare" id="minus" aria-label="降低阈值"><i data-icon="minus"></i></button>
+        <input id="threshold" type="number" min="1" max="180" step="1" value="5"><span>秒</span>
+        <button class="bare" id="plus" aria-label="提高阈值"><i data-icon="plus"></i></button>
+      </div>
+      <button id="recalc" class="text" disabled><i data-icon="cycle"></i>复算</button>
+    </div>
+    <button id="gate-log" class="bare round" title="值班记录与规则" aria-label="值班记录与规则"><i data-icon="time"></i></button>
+  </section>
+
+  <div id="bench" class="page">
+    <div class="toolbar">
+      <button class="action" id="change"><i data-icon="image"></i>换图</button>
+      <button class="action" id="group"><i data-icon="folder"></i>导入图组</button>
+      <span class="sep"></span>
+      <button class="action accent" id="analyze" disabled><i data-icon="play"></i>开始分析</button>
+      <button class="action" id="force" disabled><i data-icon="cycle"></i>强制重新推理</button>
+      <div class="spacer"></div>
+      <button class="text minor" id="reset"><i data-icon="undo"></i>复位本轮</button>
+    </div>
+    <div id="workgrid">
+      <div class="left-side">
+        <section class="panel viewer" aria-label="图像证据">
+          <div class="panel-title"><span class="title"><i data-icon="focus"></i>图像证据</span>
+            <span class="pill cool" id="source-pill">本机离线</span>
+            <span class="subtle shrink mono" id="view-meta"></span>
+            <div class="spacer"></div>
+            <button class="bare" aria-pressed="true" id="overlay-btn"><i data-icon="eye"></i><span>显示依据</span></button>
+            <button class="bare round" id="zoom-btn" aria-label="放大图片" title="放大图片" disabled><i data-icon="zoom"></i></button>
+          </div>
+          <div class="viewer-area" id="viewer-area">
+            <div class="empty" id="empty">
+              <div class="empty-top"><div class="empty-symbol"><i data-icon="scan"></i></div><div><h2>选择一张图片或同场景图组</h2><p>仅限合规静态图片。导入图组时需提供带时区的 CSV。</p></div></div>
+            </div>
+            <div class="image-plane" id="image-plane" hidden><img alt="待分析图像" id="photo"><canvas id="overlay"></canvas></div>
+            <div id="cleared" hidden>该批次的图像副本已清理，历史与复核记录仍保留。</div>
+            <div id="busy" hidden role="status"><div><span class="pulse"></span><strong id="busy-title">正在分析</strong><span id="busy-count" class="mono"></span></div><progress id="busy-track" max="1"></progress></div>
+          </div>
+          <div class="viewer-footer">
+            <span id="file-label" class="shrink">仅供导师席私下复验</span>
+            <div class="spacer"></div>
+            <span class="legend"><i class="green"></i>人体<i class="gold"></i>局部证据<i class="blue"></i>包裹</span>
+          </div>
+        </section>
+        <section class="panel timeline" aria-label="证据时间线">
+          <div class="panel-title"><span class="title"><i data-icon="layers"></i>证据时间线</span>
+          <span class="subtle" id="timeline-caption">等待导入</span><div class="spacer"></div>
+          <button class="bare round" id="back" aria-label="上一张" disabled><i data-icon="left"></i></button>
+          <span class="mono" id="pos">— / —</span>
+          <button class="bare round" id="forward" aria-label="下一张" disabled><i data-icon="right"></i></button></div>
+          <div class="film" id="film"><span class="subtle">单图可以识别携带关系。全脸遮挡需多张同点位图片证明持续停留。</span></div>
+        </section>
+      </div>
+      <aside class="right-side">
+        <section class="panel assessment">
+          <div class="panel-title"><span class="title"><i data-icon="signal"></i>本帧结论</span><div class="spacer"></div><span id="run-mode" class="pill">待导入</span></div>
+          <div id="summary" class="summary"><h2>尚未分析</h2><p>默认关闭提示。手动启用后，仅在设定时段内生成待复核记录。</p></div>
+          <div class="evidence" id="reasons"></div>
+          <div class="analysis-meta" id="analysis-meta"></div>
+          <div class="card-buttons">
+            <button class="action" id="details" disabled><i data-icon="code"></i>本次推理</button>
+            <button class="action" id="export" disabled><i data-icon="export"></i>导出结果</button>
+          </div>
+        </section>
+        <section class="panel review">
+          <div class="panel-title"><span class="title"><i data-icon="review"></i>人工复核</span><div class="spacer"></div><span class="subtle" id="review-count">0 条提示</span></div>
+          <div id="review-pane" class="review-pane"></div>
+        </section>
+      </aside>
+    </div>
+    <section class="panel pending">
+      <div class="panel-title"><span class="title"><i data-icon="tray"></i>待复核列表</span><span id="pending-count" class="pill">0</span>
+        <div class="spacer"></div><button id="to-history" class="text">查看历史 <i data-icon="right"></i></button></div>
+      <div id="pending-items" class="pending-items"></div>
+    </section>
+  </div>
+
+  <div id="history" class="page" hidden>
+    <div class="page-head"><div><h2>历史与复核</h2><p>查询本机已保存的分析批次。复位本轮不会删除历史。</p></div><button class="action" id="refresh"><i data-icon="cycle"></i>刷新</button></div>
+    <div class="panel history-panel">
+      <div class="filters"><label><span class="sr">搜索记录</span><input type="search" id="search" placeholder="按事件编号、日期或点位查询"></label>
+      <select id="filter-status" aria-label="复核状态"><option value="">全部复核状态</option><option>待复核</option><option>需关注</option><option>误报</option><option>无法判断</option></select>
+      <select id="filter-kind" aria-label="提示类型"><option value="">全部提示类型</option><option value="cover">全脸遮挡持续停留</option><option value="parcel">携带超大件包裹</option></select>
+      <div class="spacer"></div><span id="history-count" class="subtle"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>本机时间 / 批次</th><th>点位</th><th>图片数</th><th>分析结果</th><th>提示数</th><th>待复核</th><th>证据</th><th>操作</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+    </div>
+  </div>
+  <footer><span><i data-icon="lock"></i> 数据留在本机 · 图片仅限导师席复验</span><span>仅提供可见证据，不作身份识别或自动处置</span></footer>
+</main>
+
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><div class="spacer"></div><button type="button" class="bare round" id="close-dialog" title="关闭" aria-label="关闭"><i data-icon="x"></i></button></div><div id="dialog-body"></div></dialog>
+<input id="pick-image" type="file" accept=".jpg,.jpeg,.png,.webp" hidden>
+<input id="pick-group" type="file" webkitdirectory multiple hidden>
+<input id="pick-list" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.csv" hidden>
+<input id="pick-csv" type="file" accept=".csv" hidden>
+<div id="toast" role="status" hidden></div>
+</body></html>

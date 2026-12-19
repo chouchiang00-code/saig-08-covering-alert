@@ -1,0 +1,30 @@
+{
+  "model-fixedmask.onnx": {
+    "bytes": 694767730,
+    "sha256": "ae9a0026953c6d5ce5a97b421af84c065d7f07173971cb105edb0071868fc180"
+  },
+  "prompts.json": {
+    "bytes": 3902,
+    "sha256": "c7641aea6dd070ff64970d2fa5216415a3dc7840b4890314008d72a2a7422f4a"
+  },
+  "prompt_bank.npy": {
+    "bytes": 153728,
+    "sha256": "eb5236bd3da9ad89bb4c06de8e308dd45b271315a872d1b93872c0338637fc1c"
+  },
+  "rtmpose-m.onnx": {
+    "bytes": 54330655,
+    "sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c"
+  },
+  "siglip2.onnx": {
+    "bytes": 94553333,
+    "sha256": "5f2b401c1a4fc095702a5d45348e17ad46c4f87064085365b43c6e8eaa5c0070"
+  },
+  "vocab.txt": {
+    "bytes": 231508,
+    "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "yolox_s.onnx": {
+    "bytes": 35858002,
+    "sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063"
+  }
+}
